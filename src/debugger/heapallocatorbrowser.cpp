@@ -5,16 +5,16 @@
 //
 // JPM = Jean-Paul Mari <djipi.mari@gmail.com>
 //
-// Who  When (MM/DD/YY)  What
-// ---  ---------------  ----------------------------------------------------------
-// JPM  01/08/2017       Created this file
-// JPM  Sept./2018       Support of the DRAM size limit option, use definitions for error instead of hard values
-//                       Detect if heap allocation shares space with SP (Stack), added a status bar and better status report
-//                       Set information values in a tab
-// JPM  07/04/2019       Fix the support of the DRAM size limit option
-// JPM  11/10/2024       Support Calypsi's malloc structure for free nodes, revamp of the error/warning detections
-// JPM   Dec./2024       Add VBcc's malloc structure, show the library's name in the window title
-// JPM   Oct./2025       Fix Lib-M68K's malloc detection for ELF's binary file
+// Who  mm/dd/yyyy  What
+// ---  ----------  ----------------------------------------------------------
+// JPM  01/08/2017  Created this file
+// JPM  Sept./2018  Support of the DRAM size limit option, use definitions for error instead of hard values
+//                  Detect if heap allocation shares space with SP (Stack), added a status bar and better status report
+//                  Set information values in a tab
+// JPM  07/04/2019  Fix the support of the DRAM size limit option
+// JPM  11/10/2024  Support Calypsi's malloc structure for free nodes, revamp of the error/warning detections
+// JPM   Dec./2024  Add VBcc's malloc structure, show the library's name in the window title
+// JPM   Oct./2025  Fix Lib-M68K's malloc detection for ELF's binary file
 //
 
 // STILL TO DO:
@@ -206,6 +206,7 @@ void HeapAllocatorBrowserWindow::RefreshContents(void)
 
 				// LIBM68K malloc allocation
 			case HA_MALLOC_LIBM68K:
+			case HA_MALLOC_LULIBM68K:
 				do
 				{
 					if ((Adr68K >= 0x400) && (Adr68K < vjs.DRAM_size))
@@ -315,7 +316,8 @@ void HeapAllocatorBrowserWindow::RefreshContents(void)
 
 				// LIBM68K malloc allocation
 			case HA_MALLOC_LIBM68K:
-				if ((Adr = DBGManager_GetAdrFromSymbolName((char *)"alloc")))
+			case HA_MALLOC_LULIBM68K:
+				if ((Adr = DBGManager_GetAdrFromSymbolName(vjs.leadunderscore ? (char *)"_alloc" : (char *)"alloc")))
 				{
 					if (!(Adr = GET32(jaguarMainRAM, Adr)) || ((Adr < 0x400) || (Adr >= vjs.DRAM_size)))
 					{
@@ -445,7 +447,8 @@ void HeapAllocatorBrowserWindow::Reset(void)
 
 		// LIBM68K malloc allocation
 	case HA_MALLOC_LIBM68K:
-		if (size_t Adr68K = DBGManager_GetAdrFromSymbolName((char *)"alloc"))
+	case HA_MALLOC_LULIBM68K:
+		if (size_t Adr68K = DBGManager_GetAdrFromSymbolName(vjs.leadunderscore ? (char *)"_alloc" : (char *)"alloc"))
 		{
 			SET32(jaguarMainRAM, Adr68K, 0);
 			Adr = 0;

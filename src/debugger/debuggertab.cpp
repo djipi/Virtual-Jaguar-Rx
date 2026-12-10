@@ -6,13 +6,14 @@
 // JPM = Jean-Paul Mari <djipi.mari@gmail.com>
 //  RG = Richard Goedeken
 //
-// WHO  WHEN        WHAT
+// WHO  MM/DD/YYYY  WHAT
 // ---  ----------  ------------------------------------------------------------
 // JPM  Sept./2016  Created this file, and added Soft debugger support
 // JPM  10/09/2018  Added source file search paths
 // JPM  04/06/2019  Added ELF sections check
 //  RG   Jan./2021  Linux build fix
 // JPM  March/2022  Added a '/cygdrive/' directory removal option
+// JPM   Dec./2026  Regroup the checkboxes, added a lead underscore option for symbols
 //
 
 #include "debuggertab.h"
@@ -49,6 +50,7 @@ DebuggerTab::DebuggerTab(QWidget * parent/*= 0*/): QWidget(parent)
 	layout7->addLayout(layout6);
 
 	QVBoxLayout *layout4 = new QVBoxLayout;
+	layout4->addSpacing(16);
 	layout4->addLayout(layout3);
 	layout4->addLayout(layout7);
 
@@ -58,17 +60,24 @@ DebuggerTab::DebuggerTab(QWidget * parent/*= 0*/): QWidget(parent)
 	disasmopcodes	= new QCheckBox(tr("Display M68000 opcodes"));
 	displayFullSourceFilename = new QCheckBox(tr("Display source filename"));
 	ELFSectionsCheck = new QCheckBox(tr("ELF sections check"));
+	leadunderscore = new QCheckBox(tr("Lead underscore for symbols"));
 	disasmopcodes->setDisabled(false);
 	displayHWlabels->setDisabled(false);
 	displayFullSourceFilename->setDisabled(false);
 	ELFSectionsCheck->setDisabled(false);
 	cygdriveDirRemoval->setDisabled(true);
 
-	layout4->addWidget(cygdriveDirRemoval);
-	layout4->addWidget(disasmopcodes);
-	layout4->addWidget(displayHWlabels);
-	layout4->addWidget(displayFullSourceFilename);
-	layout4->addWidget(ELFSectionsCheck);
+	QVBoxLayout *checkboxLayout = new QVBoxLayout;
+	checkboxLayout->setSpacing(4);
+	checkboxLayout->addWidget(cygdriveDirRemoval);
+	checkboxLayout->addWidget(disasmopcodes);
+	checkboxLayout->addWidget(displayHWlabels);
+	checkboxLayout->addWidget(displayFullSourceFilename);
+	checkboxLayout->addWidget(ELFSectionsCheck);
+	checkboxLayout->addWidget(leadunderscore);
+	layout4->addSpacing(16);
+	layout4->addLayout(checkboxLayout);
+	layout4->addStretch();
 
 	setLayout(layout4);
 }
@@ -93,6 +102,7 @@ void DebuggerTab::SetSettings(void)
 	vjs.displayFullSourceFilename = displayFullSourceFilename->isChecked();
 	vjs.ELFSectionsCheck = ELFSectionsCheck->isChecked();
 	vjs.cygdriveDirRemoval = cygdriveDirRemoval->isChecked();
+	vjs.leadunderscore = leadunderscore->isChecked();
 }
 
 
@@ -108,6 +118,7 @@ void DebuggerTab::GetSettings(void)
 	displayFullSourceFilename->setChecked(vjs.displayFullSourceFilename);
 	ELFSectionsCheck->setChecked(vjs.ELFSectionsCheck);
 	cygdriveDirRemoval->setChecked(vjs.cygdriveDirRemoval);
+	leadunderscore->setChecked(vjs.leadunderscore);
 }
 
 

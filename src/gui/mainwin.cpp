@@ -1432,7 +1432,7 @@ void MainWin::EmulationTimer(void)
 		// refresh window with minimal impact on the emulation speed 
 		CommonRefreshWindows();
 	}
-
+	
 	// Frame pacing: hybrid sleep + spin-wait to hit the exact NTSC/PAL period.
 	// Pure sleep is not used because Windows timer resolution is ~15.6ms,
 	// which causes oversleeping. The spin-wait covers the final 2ms precisely.
@@ -2012,8 +2012,8 @@ void MainWin::LoadSoftware(QString file)
 	!vjs.useJaguarBIOS ? SET32(jaguarMainRAM, 4, jaguarRunAddress) : false;
 
 	// get the Console standard emulation variable address
-	stdConsoleExist = stdConsole_set(STDCONSOLE_STDIN, DBGManager_GetAdrFromSymbolName((char *)"cngetc_value"));
-	stdConsoleExist |= stdConsole_set(STDCONSOLE_STDOUT, DBGManager_GetAdrFromSymbolName((char *)"cnputc_value")) ? true : false;
+	stdConsoleExist = stdConsole_set(STDCONSOLE_STDIN, DBGManager_GetAdrFromSymbolName(vjs.leadunderscore ? (char *)"_cngetc_value" : (char *)"cngetc_value"));
+	stdConsoleExist |= stdConsole_set(STDCONSOLE_STDOUT, DBGManager_GetAdrFromSymbolName(vjs.leadunderscore ? (char *)"_cnputc_value" : (char *)"cnputc_value")) ? true : false;
 
 	m68k_pulse_reset();
 
@@ -2548,6 +2548,7 @@ void MainWin::ReadSettings(void)
 	vjs.ELFSectionsCheck = settings.value("ELFSectionsCheck", false).toBool();
 	vjs.nbrmemory1browserwindow = settings.value("NbrMemory1BrowserWindow", MaxMemory1BrowserWindow).toUInt();
 	vjs.cygdriveDirRemoval = settings.value("cygdriveDirRemoval", false).toBool();
+	vjs.leadunderscore = settings.value("leadunderscore", false).toBool();
 	settings.endGroup();
 
 	// read settings from the Alpine mode
@@ -2916,6 +2917,7 @@ void MainWin::WriteSettings(void)
 	settings.setValue("DefaultROM", vjs.debuggerROMPath);
 	settings.setValue("SourceFileSearchPaths", vjs.sourcefilesearchPaths);
 	settings.setValue("cygdriveDirRemoval", vjs.cygdriveDirRemoval);
+	settings.setValue("leadunderscore", vjs.leadunderscore);
 	settings.endGroup();
 
 	// write settings from the Keybindings

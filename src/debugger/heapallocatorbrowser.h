@@ -30,8 +30,9 @@
 #define HA_MALLOC_NONE		0
 #define HA_MALLOC_CALYPSI	1
 #define HA_MALLOC_VCLIB		2
-#define HA_MALLOC_LIBM68K	3				// __HeapBase: must always be at the end of list
-#define HA_MALLOC_NULL		4
+#define HA_MALLOC_LULIBM68K	3
+#define HA_MALLOC_LIBM68K	4				// __HeapBase: must always be at the end of list
+#define HA_MALLOC_NULL		5
 
 
 // 
@@ -103,8 +104,8 @@ class HeapAllocatorBrowserWindow: public QWidget
 		QStatusBar *statusbar;
 		size_t Adr;
 		size_t CodeMalloc;
-		const char* MallocNames[5] = { "", "__default_heap", "___heapptr", "__HeapBase", NULL };		// __HeapBase: must always be at the end of list
-		const char* MallocLibNames[5] = { "", "Calypsi", "VBcc", "Lib-M68K", "Unknown" };
+		const char* MallocNames[6] =    { "", "__default_heap", "___heapptr", "___HeapBase", "__HeapBase", NULL };		// __HeapBase: must always be at the end of list
+		const char* MallocLibNames[6] = { "", "Calypsi",        "VBcc",       "Lib-M68K",    "Lib-M68K",   "Unknown" };
 };
 
 #endif	// __HEAPALLOCATORBROWSER_H__

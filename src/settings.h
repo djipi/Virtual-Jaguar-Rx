@@ -16,7 +16,7 @@
 //  RG   Jan./2021  Linux build fix
 // JPM  March/2022  Added the save state patch from PvtLewis
 // JPM   Oct./2025  Added profiler setting
-// JPM        2026  Added remote control support, use system-defined PATH_MAX for Linux
+// JPM        2026  Added remote control support, use system-defined PATH_MAX for Linux, and a lead underscore option for symbols
 //
 
 #ifndef __SETTINGS_H__
@@ -102,6 +102,7 @@ struct VJSettings
 	bool displayFullSourceFilename;
 	bool ELFSectionsCheck;
 	bool cygdriveDirRemoval;
+	bool leadunderscore;
 	size_t nbrmemory1browserwindow;						// Number of memory browser windows
 	size_t DRAM_size;									// DRAM size (2MB or 8MB)
 	bool full_raz;										// Reset to 0 of the entire system at start of the emulator

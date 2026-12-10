@@ -71,6 +71,7 @@ Git commit:
 34) Remove the original Virtual Jaguar contact information in the help text
 35) Merge PR from slaapliedje / Claude Code (from Github)
 --- Run the DSP and JERRY events in the main loop
+36) Add support for the lead underscore on symbols in the debugger
 
 pre-Release 5b (20th July 2022)
 -------------------------------
